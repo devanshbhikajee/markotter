@@ -1,0 +1,12 @@
+pnpm-lock.yaml
+.output
+.wxt
+.cache
+node_modules
+test-results
+playwright-report
+
+landing
+.claude
+.pnpm-store
+outputs

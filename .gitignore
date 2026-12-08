@@ -1,0 +1,23 @@
+node_modules/
+.output/
+.wxt/
+.cache/
+test-results/
+playwright-report/
+.DS_Store
+*.tsbuildinfo
+.pnpm-store/
+outputs/store/captures/
+
+# Separate repo
+landing/
+
+# Claude Code
+.claude/worktrees/
+.claude/settings.local.json
+
+# Local only
+outputs/
+assets/archive/
+.claude/
+.polish/

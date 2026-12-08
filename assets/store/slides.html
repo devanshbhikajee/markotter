@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Markotter store images</title>
+    <!--
+      Composes Chrome Web Store screenshots (1280×800) and promo tiles from real captures
+      in outputs/store/captures. Rendered by tests/store/store-assets.spec.ts via ?slide=.
+
+      Brand: brand/tokens.css is a copy of landing/brand/tokens.css (the source of truth);
+      the fonts and otter art are copies of landing/public/assets. Re-copy them if the brand changes.
+      The page is water, the extension's own UI is paper, orange belongs to the fur and the glyphs.
+    -->
+    <link rel="stylesheet" href="brand/tokens.css" />
+    <style>
+      @font-face {
+        font-family: 'Fraunces';
+        src: url('brand/fraunces-latin.woff2') format('woff2');
+        font-weight: 300 900;
+      }
+      @font-face {
+        font-family: 'Bricolage Grotesque';
+        src: url('brand/bricolage-grotesque-latin.woff2') format('woff2');
+        font-weight: 200 800;
+        font-stretch: 75% 100%;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+      body {
+        font-family: var(--font-voice);
+        font-variation-settings: 'SOFT' 100;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        color: var(--text);
+        background: var(--bg);
+        overflow: hidden;
+      }
+      [hidden] {
+        display: none !important;
+      }
+
+      /* Water with the wool grain and the faint measuring grid. Opaque, full bleed. */
+      .slide,
+      .tile {
+        position: relative;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      .slide {
+        width: 1280px;
+        height: 800px;
+      }
+      .slide::before,
+      .tile::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(var(--ink-grid) 1px, transparent 1px) 0 0 / 100% var(--grid-measure),
+          linear-gradient(90deg, var(--ink-grid) 1px, transparent 1px) 0 0 / var(--grid-measure)
+            100%;
+        mask-image: linear-gradient(100deg, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 90%);
+      }
+      .slide::after,
+      .tile::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--grain);
+        opacity: var(--grain-opacity);
+        pointer-events: none;
+      }
+      .slide > *,
+      .tile > * {
+        position: absolute;
+        z-index: 1;
+      }
+
+      /* Brand mark: Peek, small, with the wordmark. */
+      .brand {
+        left: 64px;
+        top: 52px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+      }
+      .brand img {
+        width: 56px;
+      }
+
+      /* Pitch */
+      .copy {
+        left: 64px;
+        top: 192px;
+        width: 468px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 58px;
+        font-weight: 800;
+        line-height: var(--leading-display);
+        letter-spacing: var(--tracking-display);
+        text-wrap: balance;
+      }
+      /* The overview headline is the longest: a little smaller so it breaks into three even lines. */
+      [data-slide='1'] h1 {
+        font-size: 52px;
+      }
+      .sub {
+        margin: 22px 0 0;
+        font-size: 22px;
+        line-height: var(--leading-lead);
+        color: var(--text-soft);
+        text-wrap: pretty;
+      }
+      .note {
+        margin: 26px 0 0;
+        font-size: 18px;
+        color: var(--text-soft);
+      }
+
+      /* Tag: glyph, tool name, value. */
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 14px 7px 8px;
+        border-radius: var(--radius-m);
+        background: var(--surface-tag);
+        box-shadow: var(--shadow-tag);
+        font: 500 17px / 1.3 var(--font-report);
+        font-variation-settings: normal;
+        white-space: nowrap;
+      }
+      .tag svg {
+        width: 26px;
+        height: 26px;
+        flex: none;
+      }
+      .tag b {
+        font-weight: 650;
+      }
+      .tag code {
+        font: 600 16px / 1 var(--font-value);
+      }
+      .tag em {
+        font-style: normal;
+        color: var(--accent-text);
+      }
+      .tag .fail {
+        color: var(--signal-fail);
+        font-weight: 650;
+      }
+      .copy > .tag {
+        margin-bottom: 26px;
+      }
+      .tags {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 26px;
+      }
+      .tags .tag {
+        margin: 0;
+      }
+
+      .stack {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .glyphs {
+        display: flex;
+        gap: 14px;
+        margin-top: 34px;
+      }
+      .glyphs svg {
+        width: 48px;
+        height: 48px;
+      }
+      .glyphs.small svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      /* The extension's own UI sits on paper cards. */
+      .card {
+        border-radius: var(--radius-l);
+        overflow: hidden;
+        background: var(--paper);
+        box-shadow: var(--shadow-card);
+      }
+      .card img {
+        display: block;
+        width: 100%;
+      }
+
+      .window {
+        border-radius: var(--radius-l);
+        overflow: hidden;
+        background: var(--paper);
+        box-shadow: var(--shadow-card);
+      }
+      .bar {
+        height: 46px;
+        background: var(--paper-soft);
+        border-bottom: 1px solid var(--paper-line);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 14px 0 16px;
+        font-family: var(--font-ui);
+        font-variation-settings: normal;
+      }
+      .dots {
+        display: flex;
+        gap: 7px;
+      }
+      .dots b {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--paper-line);
+      }
+      .url {
+        flex: 1;
+        height: 28px;
+        border-radius: var(--radius-round);
+        background: var(--paper-white);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 0 14px;
+        font-size: 13.5px;
+        color: var(--paper-muted);
+      }
+      .url svg {
+        width: 13px;
+        height: 13px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+      }
+      .ext {
+        width: 30px;
+        height: 30px;
+        border-radius: var(--radius-s);
+        display: grid;
+        place-items: center;
+        background: var(--fur-tile);
+        box-shadow: 0 0 0 2px var(--accent);
+      }
+      .ext img {
+        width: 22px;
+        height: 22px;
+      }
+      .viewport {
+        position: relative;
+        overflow: hidden;
+        background: #f8f4ee;
+      }
+      .viewport > img {
+        position: absolute;
+        left: 0;
+        top: 0;
+        transform-origin: 0 0;
+      }
+
+      /* Poster on the QR slide: the demo shop's own print, carrying the real code. */
+      .poster {
+        width: 280px;
+        height: 430px;
+        border-radius: var(--radius-m);
+        background: #1c3442;
+        color: #f8f4ee;
+        padding: 32px 30px;
+        box-shadow: var(--shadow-card);
+        display: flex;
+        flex-direction: column;
+        font-variation-settings: normal;
+      }
+      .poster .shop {
+        font:
+          600 19px/1 Georgia,
+          serif;
+      }
+      .poster h2 {
+        font:
+          400 34px/1.04 Georgia,
+          serif;
+        margin: 20px 0 auto;
+      }
+      .poster .code {
+        width: 160px;
+        height: 160px;
+        border-radius: var(--radius-m);
+        background-repeat: no-repeat;
+      }
+      .poster p {
+        margin: 14px 0 0;
+        font: 600 13px/1 var(--font-ui);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #c2a68a;
+      }
+
+      /* Promo tiles: the wordmark, the glyphs and the otter. No other text. */
+      .word {
+        font-weight: 800;
+        letter-spacing: var(--tracking-display);
+        line-height: 1;
+      }
+      .wave {
+        bottom: 0;
+      }
+      .wave img {
+        display: block;
+        width: 100%;
+        transform: translateY(19%);
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <!-- The five tool glyphs, the same drawings as landing/brand/sprite.svg and ToolGlyph.tsx. -->
+      <symbol id="g-color" viewBox="0 0 40 40">
+        <path d="M8 27C-1 14 8 3 18 8c7 3 2 11-4 14Z" style="fill: var(--glyph-pale)" />
+        <path d="M11 29C7 13 21 0 28 9c6 8-5 17-12 20Z" style="fill: var(--glyph-orange)" />
+        <path d="M13 31c3-15 20-17 22-8 2 8-12 13-22 8" style="fill: var(--glyph-dark)" />
+        <circle cx="13" cy="29" r="3" style="fill: var(--glyph-light)" />
+      </symbol>
+      <symbol id="g-font" viewBox="0 0 40 40">
+        <path d="M7 9c7-7 23-7 28 2s-1 25-12 25C12 36 1 20 7 9" style="fill: var(--glyph-pale)" />
+        <path
+          d="M10 12h22v7h-3l-1-4h-4v16h4v3H14v-3h4V15h-4l-1 4h-3Z"
+          style="fill: var(--glyph-dark)"
+          transform="rotate(-8 20 20)"
+        />
+        <circle cx="31" cy="7" r="4" style="fill: var(--glyph-orange)" />
+      </symbol>
+      <symbol id="g-seo" viewBox="0 0 40 40">
+        <path
+          d="M8 4h17c4 0 6 3 6 7v22H9c-4 0-6-2-6-6V9c0-3 2-5 5-5"
+          style="fill: var(--glyph-pale)"
+          transform="rotate(-7 20 20)"
+        />
+        <path
+          d="M10 12h12M10 17h9"
+          style="stroke: var(--glyph-dark)"
+          stroke-width="3"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <circle
+          cx="25"
+          cy="25"
+          r="7"
+          style="fill: var(--glyph-light); stroke: var(--glyph-orange)"
+          stroke-width="4"
+        />
+        <path
+          d="m30 31 5 5"
+          style="stroke: var(--glyph-dark)"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-utm" viewBox="0 0 40 40">
+        <rect
+          x="3"
+          y="10"
+          width="23"
+          height="13"
+          rx="6.5"
+          fill="none"
+          style="stroke: var(--glyph-pale)"
+          stroke-width="6"
+          transform="rotate(-35 16 17)"
+        />
+        <rect
+          x="15"
+          y="18"
+          width="23"
+          height="13"
+          rx="6.5"
+          fill="none"
+          style="stroke: var(--glyph-orange)"
+          stroke-width="6"
+          transform="rotate(-35 26 25)"
+        />
+        <path
+          d="m16 23 9-6"
+          style="stroke: var(--glyph-dark)"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-qr" viewBox="0 0 40 40">
+        <path d="M6 8c6-7 25-9 30 1s0 24-12 27S1 22 6 8" style="fill: var(--glyph-pale)" />
+        <g style="fill: var(--glyph-dark)">
+          <rect x="8" y="8" width="10" height="10" rx="3" />
+          <rect x="22" y="8" width="10" height="10" rx="3" />
+          <rect x="8" y="22" width="10" height="10" rx="3" />
+        </g>
+        <g style="fill: var(--glyph-light)">
+          <rect x="11" y="11" width="4" height="4" rx="1" />
+          <rect x="25" y="11" width="4" height="4" rx="1" />
+          <rect x="11" y="25" width="4" height="4" rx="1" />
+        </g>
+        <path d="M22 22h5v5h5v5H22Z" style="fill: var(--glyph-orange)" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 20 20">
+        <rect x="4" y="9" width="12" height="8" rx="2" />
+        <path d="M7 9V6.5a3 3 0 0 1 6 0V9" />
+      </symbol>
+    </svg>
+
+    <template id="bar">
+      <div class="bar">
+        <div class="dots"><b></b><b></b><b></b></div>
+        <div class="url">
+          <svg><use href="#i-lock" /></svg>example.com/platform
+        </div>
+        <div class="ext"><img src="../../public/icon/markotter-48.png" alt="" /></div>
+      </div>
+    </template>
+    <template id="brand"> <img src="brand/otter-peek-small.webp" alt="" />Markotter </template>
+    <template id="glyphs">
+      <svg><use href="#g-color" /></svg><svg><use href="#g-font" /></svg
+      ><svg><use href="#g-seo" /></svg><svg><use href="#g-utm" /></svg
+      ><svg><use href="#g-qr" /></svg>
+    </template>
+
+    <!-- 1. Overview -->
+    <section class="slide" data-slide="1" hidden>
+      <div class="brand"></div>
+      <div class="copy">
+        <h1>Handy marketing tools in one Chrome extension.</h1>
+        <p class="sub">
+          A color picker, font finder, SEO check, UTM builder and QR code maker for whatever page
+          you’re on.
+        </p>
+        <div class="glyphs"></div>
+        <p class="note">No account. No tracking.</p>
+      </div>
+      <img
+        src="brand/otter-peek.webp"
+        alt=""
+        style="left: 640px; top: 46px; width: 150px; z-index: 2"
+      />
+      <div class="window" style="left: 600px; top: 136px; width: 640px; height: 720px">
+        <div data-bar></div>
+        <div class="viewport" style="height: 674px">
+          <img
+            src="../../outputs/store/captures/page.png"
+            style="width: 1180px; transform: scale(0.542)"
+            alt=""
+          />
+        </div>
+      </div>
+      <div class="card" style="left: 836px; top: 196px; width: 384px; z-index: 3">
+        <img src="../../outputs/store/captures/home.png" alt="" />
+      </div>
+    </section>
+
+    <!-- 2. UTM builder -->
+    <section class="slide" data-slide="2" hidden>
+      <div class="brand"></div>
+      <div class="copy">
+        <span class="tag"
+          ><svg><use href="#g-utm" /></svg><b>UTM builder</b></span
+        >
+        <h1>Build UTM links from saved presets.</h1>
+        <p class="sub">
+          Pick a preset, name the campaign and copy the link. Save a preset for each channel you
+          use.
+        </p>
+      </div>
+      <div class="stack" style="left: 64px; top: 590px">
+        <span class="tag"
+          ><code>utm_source=<em>newsletter</em></code></span
+        >
+        <span class="tag"
+          ><code>utm_medium=<em>email</em></code></span
+        >
+        <span class="tag"
+          ><code>utm_campaign=<em>rock_launch</em></code></span
+        >
+      </div>
+      <div class="card" style="left: 680px; top: 64px; width: 404px">
+        <img src="../../outputs/store/captures/utm.png" alt="" />
+      </div>
+    </section>
+
+    <!-- 3. QR code maker -->
+    <section class="slide" data-slide="3" hidden>
+      <div class="brand"></div>
+      <div class="copy">
+        <span class="tag"
+          ><svg><use href="#g-qr" /></svg><b>QR code maker</b></span
+        >
+        <h1>Turn any link into a QR code.</h1>
+        <p class="sub">
+          Download a PNG sized for the web, slides or print, or an SVG that scales to any size.
+        </p>
+      </div>
+      <div class="poster" style="left: 952px; top: 200px">
+        <div class="shop">Rocks for Otters</div>
+        <h2>See the demo at booth 42.</h2>
+        <div class="code" id="poster-code"></div>
+        <p>Scan to book a demo</p>
+      </div>
+      <div class="card" style="left: 572px; top: 72px; width: 404px; z-index: 2">
+        <img src="../../outputs/store/captures/qr.png" alt="" />
+      </div>
+    </section>
+
+    <!-- 4. Font finder and Color picker -->
+    <section class="slide" data-slide="4" hidden>
+      <div class="brand"></div>
+      <div class="copy">
+        <div class="tags">
+          <span class="tag"
+            ><svg><use href="#g-font" /></svg><b>Font finder</b></span
+          >
+          <span class="tag"
+            ><svg><use href="#g-color" /></svg><b>Color picker</b></span
+          >
+        </div>
+        <h1>Find the font. Pick the color.</h1>
+        <p class="sub">
+          Click any text to see its typeface, size, weight and spacing. Pick any color on screen as
+          HEX, RGB or HSL.
+        </p>
+      </div>
+      <div class="window" style="left: 576px; top: 64px; width: 664px; height: 520px">
+        <div data-bar></div>
+        <div class="viewport" style="height: 474px">
+          <img
+            src="../../outputs/store/captures/page-font.png"
+            style="width: 900px; transform: scale(0.738)"
+            alt=""
+          />
+        </div>
+      </div>
+      <div class="card" style="left: 612px; top: 456px; width: 320px">
+        <img src="../../outputs/store/captures/color.png" alt="" />
+      </div>
+    </section>
+
+    <!-- 5. SEO check -->
+    <section class="slide" data-slide="5" hidden>
+      <div class="brand"></div>
+      <div class="copy">
+        <span class="tag"
+          ><svg><use href="#g-seo" /></svg><b>SEO check</b></span
+        >
+        <h1>Check a page’s SEO in the side panel.</h1>
+        <p class="sub">
+          Title, description, heading outline, alt text and links. Click a heading to jump to it.
+        </p>
+      </div>
+      <div class="window" style="left: 576px; top: 64px; width: 664px; height: 800px">
+        <div data-bar></div>
+        <div style="display: flex; height: 754px">
+          <div class="viewport" style="width: 284px; height: 754px">
+            <img
+              src="../../outputs/store/captures/page.png"
+              style="width: 1180px; transform: scale(0.6)"
+              alt=""
+            />
+          </div>
+          <div
+            style="
+              width: 380px;
+              border-left: 1px solid var(--paper-line);
+              background: var(--paper);
+              overflow: hidden;
+            "
+          >
+            <img
+              src="../../outputs/store/captures/seo.png"
+              style="display: block; width: 380px"
+              alt=""
+            />
+          </div>
+        </div>
+      </div>
+      <span class="tag" style="left: 64px; top: 600px"
+        ><span class="fail">✕ 1 image missing alt text</span></span
+      >
+    </section>
+
+    <!-- Small promo tile 440×280 -->
+    <section class="tile" data-slide="promo" hidden style="width: 440px; height: 280px">
+      <div style="left: 34px; top: 82px">
+        <div class="word" style="font-size: 48px">Markotter</div>
+        <div class="glyphs small" style="gap: 9px; margin-top: 20px"></div>
+      </div>
+      <div class="wave" style="right: 14px; width: 142px">
+        <img src="brand/otter-wave.webp" alt="" />
+      </div>
+    </section>
+
+    <!-- Marquee 1400×560 -->
+    <section class="tile" data-slide="marquee" hidden style="width: 1400px; height: 560px">
+      <div style="left: 112px; top: 178px">
+        <div class="word" style="font-size: 108px">Markotter</div>
+        <div class="glyphs" style="gap: 18px; margin-top: 40px"></div>
+      </div>
+      <div class="card" style="left: 772px; top: 88px; width: 372px">
+        <img src="../../outputs/store/captures/home.png" alt="" />
+      </div>
+      <div class="wave" style="left: 1128px; width: 236px">
+        <img src="brand/otter-wave.webp" alt="" />
+      </div>
+    </section>
+
+    <script>
+      const slide = new URLSearchParams(location.search).get('slide') ?? '1';
+      document.querySelector(`[data-slide="${slide}"]`).hidden = false;
+      const fill = (selector, id) => {
+        const html = document.getElementById(id).innerHTML;
+        for (const el of document.querySelectorAll(selector)) el.innerHTML = html;
+      };
+      fill('.brand', 'brand');
+      fill('[data-bar]', 'bar');
+      fill('.glyphs', 'glyphs');
+      for (const el of document.querySelectorAll('[data-bar]')) el.replaceWith(...el.childNodes);
+      // Crop the real QR (its white card) from the QR code maker capture for the poster.
+      const code = document.getElementById('poster-code');
+      if (code) {
+        const scale = 160 / 144; // the card is 144 CSS px square in the 360 px wide popup
+        code.style.backgroundImage = 'url(../../outputs/store/captures/qr.png)';
+        code.style.backgroundSize = `${360 * scale}px auto`;
+        code.style.backgroundPosition = `${-108 * scale}px ${-201 * scale}px`;
+      }
+    </script>
+  </body>
+</html>

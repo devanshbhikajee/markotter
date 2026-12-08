@@ -1,0 +1,177 @@
+/*
+  Markotter brand tokens. The single source of truth for the landing page, the brand sheet,
+  and the Store and launch images. Read GUIDE.md before adding a value here.
+
+  Three layers:
+    1. Primitives: every raw value the brand owns. Use them only to define roles.
+    2. Roles: what a value is for. Pages and components use these.
+    3. Component values: things only one component owns (the felt button's lip, the magnifier's ring).
+
+  Two worlds, kept apart:
+    Water (teal): the page. Calm, cool, and quiet so the otter and the button carry the warmth.
+    Fur (orange): the otter, the button, the tool glyphs. One hue, never a second accent.
+  Paper (warm neutrals) belongs to the extension's own UI and to anything that imitates it.
+*/
+
+:root {
+  /* ---------- 1. Primitives ---------- */
+
+  /* Water */
+  --water-foam: #eefaf7;
+  --water-tide: #bfe4de;
+  --water-current: #37595a;
+  --water-deep: #0c3b3c;
+  --water-ink: #0e2b2c;
+
+  /* Fur: one orange hue, light to dark */
+  --fur-cream: #fff5eb;
+  --fur-peach: #fff0e5;
+  --fur-tile: #ffe1c3;
+  --fur-pale: #ffcd9e;
+  --fur-light: #f9964f;
+  --fur-orange: #f68a42;
+  --fur-ember: #ee7b30;
+  --fur-rust: #a94a19;
+  --fur-umber: #2b1608;
+
+  /* Paper: the extension's neutrals */
+  --paper: #faf8f5;
+  --paper-white: #ffffff;
+  --paper-soft: #f1ede8;
+  --paper-line: #e7e2dc;
+  --paper-muted: #6d6863;
+  --paper-graphite: #4d4945;
+  --paper-ink: #292725;
+
+  /* Signals: only for results, never for decoration */
+  --signal-pass: #1c7a5a;
+  --signal-fail: #9c372c;
+  --signal-link: #1a3fb5;
+
+  /* ---------- 2. Roles ---------- */
+
+  /* Colour */
+  --bg: var(--water-tide);
+  --text: var(--water-ink);
+  --text-soft: var(--water-current);
+  --surface-tag: var(--water-foam);
+  --surface-card: var(--paper-white);
+  --accent: var(--fur-orange);
+  /* Orange text. Only on foam, white, cream or peach: on tide it fails 4.5:1. */
+  --accent-text: var(--fur-rust);
+  --on-accent: var(--fur-umber);
+  --focus: var(--water-ink);
+  --line: var(--paper-line);
+  --text-card: var(--paper-graphite);
+  --text-card-muted: var(--paper-muted);
+  --selection: var(--fur-orange);
+  /* Hairlines drawn over the water: tag rings, outlines, the measuring grid. */
+  --ink-hair: rgba(14, 43, 44, 0.1);
+  --ink-outline: rgba(14, 43, 44, 0.6);
+  --ink-grid: rgba(14, 43, 44, 0.055);
+
+  /* Type: Fraunces is Markotter talking; Bricolage is a tool reporting; mono is a value you can copy. */
+  --font-voice: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-report:
+    'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-value: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Voice sizes. Fluid ones are tied to the viewport so the page always fits one screen. */
+  --type-display: clamp(40px, min(5.2vw, 9.2svh), 76px);
+  --type-cue: 26px;
+  --type-brand: 23px;
+  --type-lead: clamp(17px, 2.6svh, 21px);
+  --type-button: 19px;
+  --type-note: 15.5px;
+  /* Report sizes */
+  --type-card-title: 16px;
+  --type-label: 13.5px;
+  --type-meta: 12px;
+  --type-value: 12.5px;
+
+  --leading-display: 1.03;
+  --leading-lead: 1.42;
+  --leading-label: 1.35;
+  --tracking-display: -0.035em;
+  --tracking-title: -0.02em;
+
+  /* Space: a 4px base. --gutter is the page edge on every screen. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --gutter: clamp(18px, 4vw, 44px);
+  --page-max: 1560px;
+  /* The measuring grid the X-ray leaves behind. Also the layout grid for Store images. */
+  --grid-measure: 32px;
+
+  /* Radii */
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 16px;
+  --radius-round: 999px;
+
+  /* Elevation: a hairline ring plus one soft, low shadow. Never a hard drop shadow. */
+  --shadow-tag: 0 0 0 1px var(--ink-hair), 0 10px 18px -12px rgba(6, 40, 42, 0.55);
+  --shadow-card: 0 0 0 1px rgba(14, 43, 44, 0.08), 0 18px 30px -18px rgba(6, 40, 42, 0.5);
+  --shadow-lift: 0 0 0 1.5px rgba(14, 43, 44, 0.75), 0 20px 30px -14px rgba(6, 40, 42, 0.7);
+
+  /* Motion */
+  --dur-press: 90ms;
+  --dur-hover: 140ms;
+  --dur-fade: 220ms;
+  --dur-settle: 450ms;
+  --dur-travel: 460ms;
+  --dur-sweep: 800ms;
+  /* Settles past its mark and back: things arriving (tags, pins, the otter). */
+  --ease-spring: cubic-bezier(0.3, 1.45, 0.5, 1);
+  /* Fast start, soft stop: things revealing (outlines, the folding card). */
+  --ease-glide: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Even acceleration both ways: things travelling (the magnifier). */
+  --ease-travel: cubic-bezier(0.5, 0, 0.2, 1);
+
+  /* Layers */
+  --z-page: 1;
+  --z-scan: 4;
+  --z-report: 5;
+  --z-loupe: 6;
+
+  /* Material: the wool grain on the water and the felt. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-opacity: 0.16;
+
+  /* ---------- 3. Component values ---------- */
+
+  /* Felt button */
+  --felt-top: var(--fur-light);
+  --felt-bottom: var(--fur-ember);
+  --felt-lip: var(--fur-rust);
+  --felt-ink: var(--fur-umber);
+  --felt-stitch: rgba(92, 34, 4, 0.42);
+  --felt-inset: 5px;
+  --felt-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(122, 46, 6, 0.25),
+    0 3px 0 var(--felt-lip), 0 14px 22px -10px rgba(0, 0, 0, 0.55);
+  --felt-shadow-hover:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(122, 46, 6, 0.25),
+    0 4px 0 var(--felt-lip), 0 18px 24px -10px rgba(0, 0, 0, 0.55);
+  --felt-shadow-press:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(122, 46, 6, 0.25),
+    0 0 0 var(--felt-lip), 0 6px 10px -8px rgba(0, 0, 0, 0.55);
+
+  /* Tool glyphs: the same three fur tones the extension's ToolGlyph uses. */
+  --glyph-pale: var(--fur-pale);
+  --glyph-orange: var(--fur-ember);
+  --glyph-dark: var(--fur-rust);
+  --glyph-light: var(--fur-cream);
+
+  /* Magnifier */
+  --loupe-size: 108px;
+  --loupe-ring: 4px;
+  --loupe-cells: 9;
+}
