@@ -26,7 +26,7 @@ I'm a marketer. Before anything goes live I check the same small things: the exa
 
 ## Get it
 
-The Chrome Web Store listing is in review, and I'll add the link here once it's approved. Until then you can run it from the code, below.
+Markotter is free on the [Chrome Web Store](https://chromewebstore.google.com/detail/markotter/iiejicfpeclpeclagjnnkfhhmblolfmp). You can also run it from the code, below.
 
 ## Run it, or build your own
 
